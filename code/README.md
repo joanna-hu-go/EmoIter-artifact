@@ -1,17 +1,21 @@
 # Reproducing the EmoIter analyses
 
-This folder recomputes every analysis in the paper from the eight tables in
+This folder recomputes every analysis in the paper from the tables in
 `../data/` and writes the aggregate result families, the result tables and the
-data behind Figures 2–4 to `../results/`. No network access, account, API key or
+data behind Figures 2–4 to `../results/` (primary) and `../results_bot_included/` (sensitivity S0). No network access, account, API key or
 comment text is needed. All resampling uses fixed seeds and fixed replicate
 counts, so a run on the reference platform reproduces the archived numbers
 exactly.
 
-## What is new in v2.2
+## What is new in v3.0
 
-- Two new analysis jobs: `agreement` (seven-category A–B κ and Krippendorff's α; binary-level agreement for the analyzed signals) and `regression` (sprint ΔR² of Stress and Relax; joint issue-level fractional-logit model).
-- Four new result families (31 in total) and supplement Tables S3–S5 in `results/paper/`.
-- Arm display labels in tables and figures: Archived (full), Archived (matched), Independent (matched) (previously DEVA full, DEVA matched, Independent matched). Data identifiers are unchanged.
+- `reproduce_all.py` computes two variants from the same `../data/` tables:
+  - **primary** (`../results/`): comments flagged `automated_account` are removed from every table and count by `emoiter_reproduce.variants`, which also reweights the human-reference sample within its strata;
+  - **bot_included** (`../results_bot_included/`): sensitivity S0, identical to version 2.2.
+- New modules:
+  - `human_reference_groups` (structural contrasts on the human-reference sample, labeler-minus-reference differences, error decomposition, and an attenuation simulation; one run per variant);
+  - `automation_sensitivity` (RQ1 headline contrasts with templated (S1) or code-dominated (S2) comments additionally excluded; primary only).
+- Count guards that were fixed to the bot-included sample sizes are now derived from the data.
 
 ## Requirements
 
@@ -50,7 +54,7 @@ From this folder:
 | --- | --- | --- |
 | 1 | Build each module's fixed input from `../data/*.csv` | `../work/inputs/` |
 | 2 | Run the 16 analysis jobs in parallel (`--jobs`, default 6) | `../work/modules/`, logs in `../work/logs/` |
-| 3 | Assemble the 31 aggregate result families and the E5 sprint-dependence summary | `../results/*.json`, `../results/diagnostics/`, `../results/extra/` |
+| 3 | Assemble the 31 aggregate result families and the E5 sprint-dependence summary (per variant) | `../results/*.json`, `../results/diagnostics/`, `../results/extra/` |
 | 4 | Format Tables 5–7, companion tables, supplement Tables S3–S5, Figure 2–4 data | `../results/paper/` |
 
 Runtime on the reference machine (10-core Apple silicon, `--jobs 8`): about
@@ -79,7 +83,7 @@ SHA-256 hashes of the reference run (`expected_results_sha256.json`):
 .venv/bin/python verify_results.py
 ```
 
-On the reference platform all 40 files (31 result families and 9 paper tables) match byte for byte. Elsewhere, use
+On the reference platform every listed file in `results/` and `results_bot_included/` (result families, paper tables and extra analyses) matches byte for byte. Elsewhere, use
 `compare_results.py` with a reference results folder to see whether any
 difference stays within numerical tolerance.
 

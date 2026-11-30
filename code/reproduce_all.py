@@ -1,7 +1,12 @@
 """Reproduce every EmoIter analysis from the release tables in one command.
 
-    python reproduce_all.py                 # production: data/ -> work/ -> results/
+    python reproduce_all.py                 # production: both variants
     python reproduce_all.py --smoke         # quick check with reduced replicates
+
+Two variants are computed from the same data/ tables:
+* primary (results/): comments from the automated account (data/comments_moodle.csv
+  `automated_account`) are removed from every table and count (emoiter_reproduce.variants);
+* bot_included (results_bot_included/): sensitivity S0 with all comments, as in version 2.2.
 
 Steps
 1. Build each module's fixed input from ../data/*.csv (emoiter_reproduce.from_tables).
@@ -32,7 +37,7 @@ HERE = Path(__file__).resolve().parent
 SRC = HERE / "src"
 sys.path.insert(0, str(SRC))
 
-from emoiter_reproduce import assemble, from_tables  # noqa: E402
+from emoiter_reproduce import assemble, from_tables, variants  # noqa: E402
 
 ARMS = ("DEVA_full", "DEVA_matched", "independent_matched")
 SMOKE = {"e1": ["--bootstrap-reps", "100"], "e2": ["--bootstrap-reps", "100"], "e3": ["--draws", "100"],
@@ -79,42 +84,68 @@ def run_job(job: dict, smoke: bool, modules: Path, log_dir: Path) -> dict:
             "module": job["module"], "log": log.name}
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--data", type=Path, default=HERE.parent / "data")
-    parser.add_argument("--work", type=Path, default=HERE.parent / "work", help="module inputs and raw module outputs")
-    parser.add_argument("--results", type=Path, default=HERE.parent / "results")
-    parser.add_argument("--jobs", type=int, default=min(6, os.cpu_count() or 1), help="parallel analysis processes")
-    parser.add_argument("--smoke", action="store_true", help="reduced replicates; not for scientific use")
-    parser.add_argument("--assemble-only", action="store_true", help="reuse finished module outputs in --work")
-    parser.add_argument("--figures", action="store_true", help="also render Figures 2-4 as PDF (needs pdfLaTeX/TikZ)")
-    args = parser.parse_args()
+def run_variant(name: str, data: Path, work: Path, results: Path, args) -> dict:
     started = datetime.now(timezone.utc)
     t0 = time.time()
-    inputs, modules, logs = args.work / "inputs", args.work / "modules", args.work / "logs"
+    inputs, modules, logs = work / "inputs", work / "modules", work / "logs"
     if not args.assemble_only:
         if not inputs.exists():
-            from_tables.build_all(args.data, inputs)
-            print("[ok] module inputs built from", args.data, flush=True)
+            from_tables.build_all(data, inputs)
+            print(f"[ok] {name}: module inputs built from", data, flush=True)
         logs.mkdir(parents=True, exist_ok=True)
         with ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
-            outcomes = list(pool.map(lambda job: run_job(job, args.smoke, modules, logs), jobs(inputs, modules, args.data, args.smoke)))
+            outcomes = list(pool.map(lambda job: run_job(job, args.smoke, modules, logs), jobs(inputs, modules, data, args.smoke)))
         failed = [o for o in outcomes if o["status"] == "failed"]
         if failed:
             raise SystemExit("analysis jobs failed: " + ", ".join(o["job"] for o in failed) + f" (see {logs})")
     else:
         outcomes = []
-    summary = assemble.build(args.data, inputs, modules, args.results)
-    paper = [sys.executable, "-I", str(HERE / "make_paper_outputs.py"), "--results", str(args.results)]
+    summary = assemble.build(data, inputs, modules, results)
+    paper = [sys.executable, "-I", str(HERE / "make_paper_outputs.py"), "--results", str(results)]
     subprocess.run(paper + (["--figures"] if args.figures else []), check=True)
+    extras = []
+    if not args.smoke:
+        env = dict(os.environ, PYTHONPATH=str(SRC))
+        steps = [("human_reference_groups", data, results / "extra" / "human_reference_groups")]
+        if name == "primary":
+            steps.append(("automation_sensitivity", data, results / "extra" / "automation_sensitivity"))
+        for module, source, output in steps:
+            if not (output.exists() and any(output.iterdir())):
+                subprocess.run([sys.executable, "-m", "emoiter_reproduce." + module, str(source), "--output", str(output)],
+                               env=env, check=True, stdout=subprocess.DEVNULL)
+            extras.append(str(output.relative_to(results)))
     finished = datetime.now(timezone.utc)
-    report = {"mode": "assemble_only" if args.assemble_only else "smoke" if args.smoke else "production", "started_utc": started.isoformat(timespec="seconds"),
-              "finished_utc": finished.isoformat(timespec="seconds"), "wall_seconds": round(time.time() - t0, 1),
-              "jobs": outcomes, "result_families": summary,
+    report = {"variant": name, "data": str(data), "mode": "assemble_only" if args.assemble_only else "smoke" if args.smoke else "production",
+              "started_utc": started.isoformat(timespec="seconds"), "finished_utc": finished.isoformat(timespec="seconds"),
+              "wall_seconds": round(time.time() - t0, 1), "jobs": outcomes, "result_families": summary, "extra_analyses": extras,
               "environment": {"python": platform.python_version(), "implementation": platform.python_implementation(),
                               "platform": platform.platform()}}
-    (args.results / "RUN_REPORT.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    print(f"[ok] {len(summary)} result families written to {args.results} in {report['wall_seconds']} s")
+    (results / "RUN_REPORT.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    print(f"[ok] {name}: {len(summary)} result families written to {results} in {report['wall_seconds']} s")
+    return report
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--data", type=Path, default=HERE.parent / "data", help="release tables (all comments)")
+    parser.add_argument("--work", type=Path, default=HERE.parent / "work", help="module inputs and raw module outputs")
+    parser.add_argument("--results", type=Path, default=HERE.parent / "results", help="primary (bot-excluded) results")
+    parser.add_argument("--results-bot-included", type=Path, default=HERE.parent / "results_bot_included",
+                        help="sensitivity S0 results with the automated account included")
+    parser.add_argument("--variant", choices=("both", "primary", "bot_included"), default="both")
+    parser.add_argument("--jobs", type=int, default=min(6, os.cpu_count() or 1), help="parallel analysis processes")
+    parser.add_argument("--smoke", action="store_true", help="reduced replicates; not for scientific use")
+    parser.add_argument("--assemble-only", action="store_true", help="reuse finished module outputs in --work")
+    parser.add_argument("--figures", action="store_true", help="also render Figures 2-4 as PDF (needs pdfLaTeX/TikZ)")
+    args = parser.parse_args()
+    if args.variant in ("both", "primary"):
+        primary_data = args.work / "primary" / "data"
+        if not primary_data.exists():
+            variants.build_bot_excluded(args.data, primary_data)
+            print("[ok] bot-excluded primary tables built in", primary_data, flush=True)
+        run_variant("primary", primary_data, args.work / "primary", args.results, args)
+    if args.variant in ("both", "bot_included"):
+        run_variant("bot_included", args.data, args.work / "bot_included", args.results_bot_included, args)
 
 
 if __name__ == "__main__":

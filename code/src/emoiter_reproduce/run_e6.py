@@ -10,7 +10,7 @@ def build(input_dir):
  input_dir=Path(input_dir);data=input_dir/"data";contract=json.loads((input_dir/"e6_input_contract.json").read_text())
  if contract.get("schema_version")!=1 or contract.get("counts",{}).get("sprints")!=92:raise ValueError("invalid_e6_input_contract")
  comments={r["comment_key"]:r["deva_label"] for r in read(data/"comments_e6.csv")};links=read(data/"comment_sprint_links.csv");sprints=read(data/"sprints.csv")
- if len(comments)!=10642 or len(sprints)!=92 or set(comments.values())-set(LABELS):raise ValueError("input_identity_failure")
+ if not comments or len(sprints)!=92 or set(comments.values())-set(LABELS):raise ValueError("input_identity_failure")
  counts=defaultdict(Counter)
  for row in links:
   if row["primary_included"]=="true":counts[row["sprint_key"]][comments[row["comment_key"]]]+=1

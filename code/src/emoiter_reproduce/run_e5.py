@@ -25,7 +25,7 @@ def build_input(input_dir):
  input_dir=Path(input_dir);data=input_dir/"data";contract=json.loads((input_dir/"e5_input_contract.json").read_text())
  if contract.get("schema_version")!=1 or contract.get("counts",{}).get("sprints")!=92:raise ValueError("invalid_e5_input_contract")
  comments={r["comment_key"]:r["deva_label"] for r in read_csv(data/"comments_e5.csv")};links=read_csv(data/"comment_sprint_links.csv");sprints=read_csv(data/"sprints.csv");projection=json.loads((input_dir/"diagnostic_projection.json").read_text())
- if len(comments)!=10642 or len(sprints)!=92 or set(comments.values())-set(LABELS):raise ValueError("input_identity_failure")
+ if not comments or len(sprints)!=92 or set(comments.values())-set(LABELS):raise ValueError("input_identity_failure")
  if any(r["comment_key"] not in comments for r in links):raise ValueError("invalid_link_foreign_key")
  grouped={}
  for aggregation,flag in ((e5.PRIMARY_AGGREGATION,"primary_included"),(e5.LEFT_CENSOR_AGGREGATION,"no_left_censor_included")):

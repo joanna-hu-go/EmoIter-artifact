@@ -7,7 +7,7 @@ def read(path):
  with Path(path).open(newline="",encoding="utf-8") as f:return list(csv.DictReader(f))
 def rows(input_dir):
  input_dir=Path(input_dir);contract=json.loads((input_dir/"e3_input_contract.json").read_text());data=read(input_dir/"data/e3_measurement_sample.csv")
- if contract.get("schema_version")!=1 or len(data)!=450:raise ValueError("invalid_e3_input_contract")
+ if contract.get("schema_version")!=1 or not data:raise ValueError("invalid_e3_input_contract")
  result=[]
  for r in data:
   row={"Issue_ID":r["cluster_order"],"DEVA_Label":r["deva_label"],"E3B_Label":r["e3b_label"],"E3B_Abstention_Reason":r["e3b_abstention_reason"],"Expert_Label":r["adjudicated_label"],"B_Original_Label":r["b_original_label"],"A_Original_Label":r["a_original_label"],"Weight":int(r["cell_population_n"])/int(r["cell_sample_n"]),"Raw_Length":r["raw_length_stratum"],"Token_Bin":r["token_bin"],"Thread_Bin":r["thread_bin"],"Issue_Type":r["issue_type"]}

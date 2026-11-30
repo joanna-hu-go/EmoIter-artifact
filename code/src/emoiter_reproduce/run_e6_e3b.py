@@ -11,7 +11,7 @@ def build(input_dir):
  if contract.get("schema_version")!=1 or contract.get("counts",{}).get("sprints")!=92:raise ValueError("invalid_e6_input_contract")
  comments={r["comment_key"]:r["deva_label"] for r in read(data/"comments_e6.csv")};links=read(data/"comment_sprint_links.csv");sprints=read(data/"sprints.csv")
  expected=contract.get("counts",{}).get("comments")
- if expected not in (10450,10642) or len(comments)!=expected or len(sprints)!=92 or set(comments.values())-set(LABELS):
+ if len(comments)!=expected or len(sprints)!=92 or set(comments.values())-set(LABELS):
   raise ValueError("input_identity_failure")
  links=[r for r in links if r["comment_key"] in comments]
  counts=defaultdict(Counter)

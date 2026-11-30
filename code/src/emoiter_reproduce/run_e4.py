@@ -32,7 +32,7 @@ def comment_row(row):
 def analyze(input_dir, issue_reps, rq3_reps):
     input_dir = Path(input_dir); data = input_dir / "data"
     contract = json.loads((input_dir / "e4_input_contract.json").read_text())
-    if contract.get("schema_version") != 1 or contract.get("counts", {}).get("issues") != 799 or contract.get("counts", {}).get("comments") != 10642 or contract.get("counts", {}).get("sprints") != 92:
+    if contract.get("schema_version") != 1 or contract.get("counts", {}).get("issues") != 799 or not contract.get("counts", {}).get("comments") or contract.get("counts", {}).get("sprints") != 92:
         raise ValueError("invalid_e4_input_contract")
     issues_raw, comments_raw = read_csv(data / "issues_moodle.csv"), read_csv(data / "comments_e4.csv")
     links_raw, sprints_raw = read_csv(data / "comment_sprint_links.csv"), read_csv(data / "sprints.csv")

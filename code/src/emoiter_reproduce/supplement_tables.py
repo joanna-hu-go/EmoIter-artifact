@@ -24,7 +24,7 @@ def ci(v, d=2):
     return f"[{num(v[0], d)}, {num(v[1], d)}]"
 
 
-def binary_agreement_table(results):
+def binary_agreement_table(results, seven_class_kappa=None):
     def get(c, m, ref, scope="human_sample_450"):
         return next(r for r in results if r["collapse"] == c and r["method"] == m and r["reference"] == ref
                     and r["scope"] == scope and r["nonclass_handling"] == "exclude"
@@ -35,6 +35,7 @@ def binary_agreement_table(results):
         return f"{_num2(e)} [{_num2(lo)}, {_num2(hi)}]"
 
     rows = []
+    matched_n = get("negative", "archived", "independent", "population_10642")["n"]
     for c in ("negative", "stress", "relax", "emotional", "polarity"):
         a = get(c, "archived", "human")
         i, ab, p = get(c, "independent", "human"), get(c, "A", "B"), get(c, "archived", "independent", "population_10642")
@@ -49,8 +50,8 @@ def binary_agreement_table(results):
         r"Uninterpretable, and abstained judgments are excluded; counting them as not the target class changes every "
         r"machine-comparison $\kappa$ by at most 0.01. $N$, AC1, PABAK, and F1 refer to the archived labels against the "
         r"reference; AC1 and PABAK are prevalence-robust companions to $\kappa$, and F1 is for the target class (for "
-        r"polarity, the negative class). The last column uses all 10,450 matched comments. For comparison, "
-        r"seven-category A--B agreement is $\kappa=0.074$.}",
+        r"polarity, the negative class). The last column uses all " + f"{matched_n:,}" + r" matched comments."
+        + ("" if seven_class_kappa is None else r" For comparison, seven-category A--B agreement is $\kappa=" + f"{seven_class_kappa:.3f}" + "$.") + "}",
         r"\label{tab:supp-binary-agreement}",
         r"\setlength{\tabcolsep}{2.5pt}",
         r"\begin{tabular}{@{}lrlllllll@{}}",

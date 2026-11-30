@@ -223,7 +223,7 @@ def build_issue_rows(
 ) -> list[dict[str, str | float | int | None]]:
     links = {row["Source_Comment_ID"]: row["TAWOS_Issue_ID"] for row in issue_links}
     comment_ids = {row["Source_Comment_ID"] for row in comments}
-    if set(links) != comment_ids or len(links) != 10_642:
+    if set(links) != comment_ids or not links:
         raise ValueError("validated_comment_issue_identity_failure")
     counts: dict[str, Counter] = defaultdict(Counter)
     for comment in comments:

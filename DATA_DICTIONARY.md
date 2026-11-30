@@ -34,3 +34,42 @@
 
 ## masks.csv
 - `analysis_key`, `unit_key`, `included`, `exclusion_code`.
+
+## Version 3.0 additions
+
+### `comments_moodle.csv` (new columns)
+
+| Column | Type | Meaning |
+| --- | --- | --- |
+| `automated_account` | `true`/`false` | The comment was posted by an automated account under the fixed rule: an account with at least 200 comments in the project, at least 90% of them templated. These comments are excluded from the primary analysis and retained in sensitivity S0. |
+| `templated` | `true`/`false` | The comment's normalized 40-character opening (lower case, digits and masked user names removed, whitespace collapsed) is shared by at least 20 comments in the project. Used for the account rule and for sensitivity S1. |
+| `code_dominant` | `true`/`false` | At least 15% of the comment's whitespace tokens are technical content: URLs, Jira markup, code or noformat blocks, file names and paths, code syntax, identifiers, log fragments or hashes. Used for sensitivity S2. The threshold was chosen against the annotators' Code/URL-dominant flag only. |
+
+### `automation_projects.csv`
+
+| Column | Meaning |
+| --- | --- |
+| `tawos_project_key` | TAWOS project key |
+| `comments` | Comments in the project's comment lineage |
+| `templated_share` | Share of templated comments (project-specific rule) |
+| `automated_comments` | Comments from automated accounts |
+
+### `automation_accounts.csv`
+
+This file lists accounts with at least 100 comments in a project. No account identifiers are released.
+
+| Column | Meaning |
+| --- | --- |
+| `tawos_project_key` | TAWOS project key |
+| `account_rank` | Rank of the account by comment count within the project |
+| `comments` | Comments by the account |
+| `templated_share` | Share of the account's comments that are templated |
+| `automated` | Whether the account meets the rule |
+
+### `automation_templates.csv`
+
+| Column | Meaning |
+| --- | --- |
+| `template_opening` | First 30 normalized characters of a frequent Moodle template |
+| `comments` | Number of comments with this opening |
+| `archived_*_share`, `independent_*_share` | Label distribution assigned to these comments |

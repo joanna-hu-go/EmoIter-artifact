@@ -1,6 +1,9 @@
 """Check a finished run against the reference run's file hashes.
 
-    python verify_results.py [--results ../results]
+    python verify_results.py [--root ..]
+
+Expected paths are relative to the package root and cover results/ (primary),
+results_bot_included/ (sensitivity S0) and their extra/ analyses.
 
 On the reference platform every listed file should match byte for byte. On
 other platforms, model-based and resampled values may differ in the last
@@ -17,12 +20,12 @@ HERE = Path(__file__).resolve().parent
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--results", type=Path, default=HERE.parent / "results")
+    p.add_argument("--root", type=Path, default=HERE.parent, help="package root containing results/ and results_bot_included/")
     a = p.parse_args()
     expected = json.loads((HERE / "expected_results_sha256.json").read_text())["files"]
     same, differ, missing = [], [], []
     for name, digest in sorted(expected.items()):
-        path = a.results / name
+        path = a.root / name
         if not path.is_file():
             missing.append(name)
         elif hashlib.sha256(path.read_bytes()).hexdigest() == digest:

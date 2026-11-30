@@ -31,7 +31,7 @@ def build_input(input_dir: Path):
     links = read_csv(data / "comment_sprint_links.csv")
     sprints = read_csv(data / "sprints.csv")
     expected = contract["counts"].get("comments")
-    if expected not in (10450, 10642) or len(comments) != expected or len(sprints) != 92 or set(comments.values()) - set(LABELS):
+    if len(comments) != expected or len(sprints) != 92 or set(comments.values()) - set(LABELS):
         raise ValueError("input_identity_failure")
     links = [r for r in links if r["comment_key"] in comments]
     grouped = {}

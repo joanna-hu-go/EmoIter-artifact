@@ -136,7 +136,8 @@ def main() -> None:
         from emoiter_reproduce import supplement_tables as st
         agreement = json.loads((extra / "binary_agreement_results.json").read_text())["results"]
         regression = json.loads((extra / "regression_results.json").read_text())
-        (paper / "table_s3_binary_agreement.tex").write_text(st.binary_agreement_table(agreement), encoding="utf-8")
+        seven = json.loads((args.results / "measurement_seven_class_agreement.json").read_text())[0]["kappa"]
+        (paper / "table_s3_binary_agreement.tex").write_text(st.binary_agreement_table(agreement, seven), encoding="utf-8")
         (paper / "table_s4_joint_issue_model.tex").write_text(st.issue_table(regression), encoding="utf-8")
         (paper / "table_s5_sprint_delta_r2.tex").write_text(st.sprint_table(regression), encoding="utf-8")
     selectors = json.loads((HERE / "figures" / "figure_selectors.json").read_text())
