@@ -1,0 +1,15 @@
+{
+  "type": "object",
+  "properties": {
+    "label": {
+      "type": "string",
+      "enum": ["Neutral", "Excited", "Stress", "Depressed", "Relax", "Uncertain"]
+    },
+    "abstention_reason": {
+      "type": "string",
+      "enum": ["none", "ambiguous_or_context_needed", "uninterpretable"]
+    }
+  },
+  "required": ["label", "abstention_reason"],
+  "additionalProperties": false
+}

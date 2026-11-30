@@ -1,0 +1,13 @@
+{
+  "context": "no archived classifier labels, human labels, or issue metadata supplied",
+  "input": "one Raw_Text_Display comment per request",
+  "max_completion_tokens": 128,
+  "model": "gpt-4.1-mini-2025-04-14",
+  "n": 1,
+  "purpose": "method documentation only; this package makes no API calls",
+  "response_format": "strict json_schema",
+  "store": false,
+  "stream": false,
+  "temperature": 0,
+  "top_p": 1
+}

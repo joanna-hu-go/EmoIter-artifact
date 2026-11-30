@@ -15,6 +15,7 @@ Data and code for: C.-W. Hu, C.-H. Chu, K.-F. Ssu, H. C. Jiau,
 | `data/comment_sprint_links.csv` | 17,995 | Comment-to-sprint membership with the primary active-membership rule and the left-censor exclusion sensitivity. |
 | `data/masks.csv` | 3,031 | Analysis cohort masks (comment-count thresholds, category exclusions, human-reference cohort). |
 | `data/projects.csv` | 10 | Project keys, names and analysis seeds. |
+| `methods/` | 4 files | Independent-labeler record: prompt, response schema and request parameters (documentation only; no API call is needed to reproduce the results). |
 
 Every table keeps the analysis surrogate key used by the code (`issue_key`, `comment_key`, `sprint_key`, `project_key`) **and** the original TAWOS identifier (`tawos_issue_key`, `tawos_comment_id`, `tawos_sprint_id`, `tawos_project_key`), so readers can join our labels back to the public TAWOS records, for example to retrieve the comment text.
 
