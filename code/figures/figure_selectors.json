@@ -1,0 +1,432 @@
+{
+  "V1": {
+    "arms": [
+      "DEVA_matched",
+      "independent_matched"
+    ],
+    "contrast_order_earlier_later": [
+      [
+        "1",
+        "2-3"
+      ],
+      [
+        "1",
+        "4+"
+      ],
+      [
+        "2-3",
+        "4+"
+      ]
+    ],
+    "display_multiplier": 100,
+    "estimate": "difference_later_minus_earlier",
+    "interval": [
+      "ci95_low",
+      "ci95_high"
+    ],
+    "interval_meaning": "pointwise HC0 delta; not between-arm difference test",
+    "metrics": [
+      "Negative valence",
+      "Stress"
+    ],
+    "null": 0,
+    "point_count": 12,
+    "rows": [
+      {
+        "screen_id": "6a5a9d1138df8d34740b9f5a69e42d372e15e02577421e2fa0f12a3da05b1629",
+        "screen_key": {
+          "earlier_level": "1",
+          "emotion_metric": "Negative valence",
+          "later_level": "2-3",
+          "model": "linear_adjusted",
+          "structural_factor": "Version count",
+          "threshold": 1
+        }
+      },
+      {
+        "screen_id": "baeb2c387a86204c8413f275002d53533fa992e637004dc9b4e1c8c588174ef5",
+        "screen_key": {
+          "earlier_level": "1",
+          "emotion_metric": "Negative valence",
+          "later_level": "4+",
+          "model": "linear_adjusted",
+          "structural_factor": "Version count",
+          "threshold": 1
+        }
+      },
+      {
+        "screen_id": "104ef0af48c6508d214c4cd9caf71ec96ad73bf4bb057d5b53f68b1bb47dab22",
+        "screen_key": {
+          "earlier_level": "2-3",
+          "emotion_metric": "Negative valence",
+          "later_level": "4+",
+          "model": "linear_adjusted",
+          "structural_factor": "Version count",
+          "threshold": 1
+        }
+      },
+      {
+        "screen_id": "f49e71eaf262f4a1a2624638b08881ceb673d033de3064999b16cef27341e660",
+        "screen_key": {
+          "earlier_level": "1",
+          "emotion_metric": "Stress",
+          "later_level": "2-3",
+          "model": "linear_adjusted",
+          "structural_factor": "Version count",
+          "threshold": 1
+        }
+      },
+      {
+        "screen_id": "8d43c34d1204391e281301b5929196c9afbc79cb1269245399b4d227be7ad972",
+        "screen_key": {
+          "earlier_level": "1",
+          "emotion_metric": "Stress",
+          "later_level": "4+",
+          "model": "linear_adjusted",
+          "structural_factor": "Version count",
+          "threshold": 1
+        }
+      },
+      {
+        "screen_id": "c7d1f218cfdb8f1152970a7596eec0658c4e5e185b1d3331033a2ee6ae0f154d",
+        "screen_key": {
+          "earlier_level": "2-3",
+          "emotion_metric": "Stress",
+          "later_level": "4+",
+          "model": "linear_adjusted",
+          "structural_factor": "Version count",
+          "threshold": 1
+        }
+      }
+    ],
+    "unit": "percentage points",
+    "x_limits": [
+      -40,
+      10
+    ]
+  },
+  "V2": {
+    "arms": [
+      "DEVA_matched",
+      "independent_matched"
+    ],
+    "display_multiplier": 1,
+    "estimate": "rho_partial_comment_count",
+    "feature_order": [
+      "Description",
+      "Fix version",
+      "Issue type",
+      "Iteration assignment",
+      "Priority",
+      "Rank",
+      "Status",
+      "Story points"
+    ],
+    "interval": [
+      "partial_ci95_low",
+      "partial_ci95_high"
+    ],
+    "interval_meaning": "pointwise paired issue-bootstrap; only archived volume adjusted",
+    "metrics": [
+      "Negative valence",
+      "Stress"
+    ],
+    "null": 0,
+    "point_count": 32,
+    "rows": [
+      {
+        "screen_id": "a93350a1ca8a641b42c2c1c531b4d6c83c8d67d3c812d86c8a68af8b3e4c2358",
+        "screen_key": {
+          "change_feature": "Description",
+          "emotion_metric": "Negative valence",
+          "threshold": 1
+        }
+      },
+      {
+        "screen_id": "b95dced506934b9a4745a4807f097e034a6e04a20e3224b7affd04118ab2ec49",
+        "screen_key": {
+          "change_feature": "Description",
+          "emotion_metric": "Stress",
+          "threshold": 1
+        }
+      },
+      {
+        "screen_id": "1cb976752dab55d2d95e39aa49e9a80fa050dde14a84d5441c8a51d9448df03f",
+        "screen_key": {
+          "change_feature": "Fix version",
+          "emotion_metric": "Negative valence",
+          "threshold": 1
+        }
+      },
+      {
+        "screen_id": "d02be858428e8b1048d39861d9e917db26afaef2c94c7c6bc313e5ea9f959acf",
+        "screen_key": {
+          "change_feature": "Fix version",
+          "emotion_metric": "Stress",
+          "threshold": 1
+        }
+      },
+      {
+        "screen_id": "b473c4fffb0b2ea8c76e79f9e2d1ee7b0a1bdf31c99316c370c1d54c45d028e3",
+        "screen_key": {
+          "change_feature": "Issue type",
+          "emotion_metric": "Negative valence",
+          "threshold": 1
+        }
+      },
+      {
+        "screen_id": "561113e9a060cd5ef6e404b065d280d1102e67a8b3251766f1339d0321237c14",
+        "screen_key": {
+          "change_feature": "Issue type",
+          "emotion_metric": "Stress",
+          "threshold": 1
+        }
+      },
+      {
+        "screen_id": "821ccdfc8eef7f54c8efc345b0ed493078bc4d26549cc3343e17c65e3a69f0bc",
+        "screen_key": {
+          "change_feature": "Iteration assignment",
+          "emotion_metric": "Negative valence",
+          "threshold": 1
+        }
+      },
+      {
+        "screen_id": "17ff441c349ca5d42d3bf187b620e2b0b76f3a6e853941733b5e6bcd86282395",
+        "screen_key": {
+          "change_feature": "Iteration assignment",
+          "emotion_metric": "Stress",
+          "threshold": 1
+        }
+      },
+      {
+        "screen_id": "1e36f3bc0fb9682138f15d44e42e195e885bba870b6c6c8cbd0d3a4a072871e4",
+        "screen_key": {
+          "change_feature": "Priority",
+          "emotion_metric": "Negative valence",
+          "threshold": 1
+        }
+      },
+      {
+        "screen_id": "3d2853f90f55eaf88f7ba9fe6a01b1a0ac7287fb3526ec7c4d72e62289ed2a58",
+        "screen_key": {
+          "change_feature": "Priority",
+          "emotion_metric": "Stress",
+          "threshold": 1
+        }
+      },
+      {
+        "screen_id": "cabb3ff0aaa14b9289a864ca5d9ce10debb3173204aa911d458f5bfc31a243ca",
+        "screen_key": {
+          "change_feature": "Rank",
+          "emotion_metric": "Negative valence",
+          "threshold": 1
+        }
+      },
+      {
+        "screen_id": "0265b16927c3927294868fa8998cb801d881d85ffc47f14019c608ee2d331cc7",
+        "screen_key": {
+          "change_feature": "Rank",
+          "emotion_metric": "Stress",
+          "threshold": 1
+        }
+      },
+      {
+        "screen_id": "1444e6af16413d8597c8a3630d28c8d27a2a4e815f6b2d4de188ed201e538482",
+        "screen_key": {
+          "change_feature": "Status",
+          "emotion_metric": "Negative valence",
+          "threshold": 1
+        }
+      },
+      {
+        "screen_id": "0160078accf0d80ad368d3b9f759e49244285502503b5cd22ebfef0b98bdeeab",
+        "screen_key": {
+          "change_feature": "Status",
+          "emotion_metric": "Stress",
+          "threshold": 1
+        }
+      },
+      {
+        "screen_id": "f0501499dc75cac8fbf800bb8f94580a16f2185f0433c11beb29564dd19b7074",
+        "screen_key": {
+          "change_feature": "Story points",
+          "emotion_metric": "Negative valence",
+          "threshold": 1
+        }
+      },
+      {
+        "screen_id": "76e55eaa22ca507c4591e4bc3c743453b159d65e831431630f439836457ba43a",
+        "screen_key": {
+          "change_feature": "Story points",
+          "emotion_metric": "Stress",
+          "threshold": 1
+        }
+      }
+    ],
+    "unit": "partial rank correlation",
+    "x_limits": [
+      -0.4,
+      0.3
+    ]
+  },
+  "V4": {
+    "arms": [
+      "DEVA_full",
+      "DEVA_matched",
+      "independent_matched"
+    ],
+    "display_multiplier": 1,
+    "estimate": "rho",
+    "interval": [
+      "ci95_low",
+      "ci95_high"
+    ],
+    "interval_meaning": "working sensitivity; repeated points across schemes are not independent results",
+    "interval_rows": [
+      {
+        "screen_id": "8ec3bc468fd3583b4970dae534eb77050d6ea4bfa25305eb7d0417e8193c60ba",
+        "screen_key": {
+          "aggregation": "comment_only_active_membership",
+          "emotion_metric": "Relax",
+          "family": "primary",
+          "method": "iid",
+          "outcome": "Completed_Velocity"
+        }
+      },
+      {
+        "screen_id": "4e7dfce7c16f79d9d37c791922f3ccccd1173bcf192b6fd626ba95831980372e",
+        "screen_key": {
+          "aggregation": "comment_only_active_membership",
+          "emotion_metric": "Relax",
+          "family": "primary",
+          "method": "moving_block_2",
+          "outcome": "Completed_Velocity"
+        }
+      },
+      {
+        "screen_id": "3f1c5bd4daf16fc2870786110b35a675c73de9dfac753f36855275842f6d2ae1",
+        "screen_key": {
+          "aggregation": "comment_only_active_membership",
+          "emotion_metric": "Relax",
+          "family": "primary",
+          "method": "moving_block_4",
+          "outcome": "Completed_Velocity"
+        }
+      },
+      {
+        "screen_id": "84642851f40f71b0b78c79b55ebc96676254ec68f0c4c789f4cb0e6e1090ec6e",
+        "screen_key": {
+          "aggregation": "comment_only_active_membership",
+          "emotion_metric": "Relax",
+          "family": "primary",
+          "method": "moving_block_6",
+          "outcome": "Completed_Velocity"
+        }
+      },
+      {
+        "screen_id": "1d6cb202b448a8d20cb85d9b6e2b530a8e0e9aad3afe2f9255a4cebda5314541",
+        "screen_key": {
+          "aggregation": "comment_only_active_membership",
+          "emotion_metric": "Relax",
+          "family": "primary",
+          "method": "moving_block_8",
+          "outcome": "Completed_Velocity"
+        }
+      },
+      {
+        "screen_id": "8753d2a98eeb3253b8c71cf50b1683526dbb6d8e1cbe1a024e921975f9b55bff",
+        "screen_key": {
+          "aggregation": "comment_only_active_membership",
+          "emotion_metric": "Stress",
+          "family": "primary",
+          "method": "iid",
+          "outcome": "Completed_Velocity"
+        }
+      },
+      {
+        "screen_id": "25e03a89c7341519b10581c07f56ff4184610be84da10817fe2ed900d8a805f8",
+        "screen_key": {
+          "aggregation": "comment_only_active_membership",
+          "emotion_metric": "Stress",
+          "family": "primary",
+          "method": "moving_block_2",
+          "outcome": "Completed_Velocity"
+        }
+      },
+      {
+        "screen_id": "4a4839c1f7a869f4426248c8cb24ce8d54fdc0c00afbf185c8b9316faf57b50f",
+        "screen_key": {
+          "aggregation": "comment_only_active_membership",
+          "emotion_metric": "Stress",
+          "family": "primary",
+          "method": "moving_block_4",
+          "outcome": "Completed_Velocity"
+        }
+      },
+      {
+        "screen_id": "d2ac41c60601be04732b1a325b33c6d406e97d44ceadfceb753f22c55d432083",
+        "screen_key": {
+          "aggregation": "comment_only_active_membership",
+          "emotion_metric": "Stress",
+          "family": "primary",
+          "method": "moving_block_6",
+          "outcome": "Completed_Velocity"
+        }
+      },
+      {
+        "screen_id": "548d8c6ad30e6347105850549e7815eb5fbc17bcafdf347613ca3d847095058b",
+        "screen_key": {
+          "aggregation": "comment_only_active_membership",
+          "emotion_metric": "Stress",
+          "family": "primary",
+          "method": "moving_block_8",
+          "outcome": "Completed_Velocity"
+        }
+      }
+    ],
+    "join_keys": [
+      "aggregation",
+      "family",
+      "emotion_metric",
+      "outcome"
+    ],
+    "method_order": [
+      "iid",
+      "moving_block_2",
+      "moving_block_4",
+      "moving_block_6",
+      "moving_block_8"
+    ],
+    "metrics": [
+      "Stress",
+      "Relax"
+    ],
+    "null": 0,
+    "point_count": 30,
+    "point_rows": [
+      {
+        "screen_id": "dfee9036d33dd25e64a9c881cecfd742745cda00ee09420ed0308e079ca2f650",
+        "screen_key": {
+          "aggregation": "comment_only_active_membership",
+          "emotion_metric": "Relax",
+          "family": "primary",
+          "outcome": "Completed_Velocity"
+        }
+      },
+      {
+        "screen_id": "11a898db829338908003e85c5d61080438a622dea05edf05c3f48e5b0c29e3ae",
+        "screen_key": {
+          "aggregation": "comment_only_active_membership",
+          "emotion_metric": "Stress",
+          "family": "primary",
+          "outcome": "Completed_Velocity"
+        }
+      }
+    ],
+    "unit": "Spearman correlation",
+    "x_limits": [
+      -0.6,
+      0.6
+    ]
+  }
+}

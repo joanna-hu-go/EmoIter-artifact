@@ -1,0 +1,11 @@
+project_key,tawos_project_key,project_name,project_order,analysis_seed_key,has_moodle_comment_lineage
+project_1,DATACASS,DataCass,1,2,false
+project_2,NEXUS,Nexus,2,3,false
+project_3,MESOS,Mesos,3,4,false
+project_4,TIMOB,The Titanium SDK,4,12,false
+project_5,CONFSERVER,Confluence Server,5,22,false
+project_6,INDY,Indy Node,6,25,false
+project_7,DM,Data Management,7,28,false
+project_8,COMPASS,Compass,8,30,false
+project_9,MDL,Moodle,9,34,true
+project_10,MULE,Mule,10,36,false

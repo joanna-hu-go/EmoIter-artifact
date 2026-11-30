@@ -20,4 +20,5 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-Scope of this notice in the EmoIter selected display aggregates package: code/verify_display.py only. It does not license data, manuscript text, upstream sources, or model assets.
+This license covers the files in code/. It does not cover the data in data/
+(see LICENSE-DATA).
