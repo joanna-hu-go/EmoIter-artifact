@@ -7,6 +7,12 @@ comment text is needed. All resampling uses fixed seeds and fixed replicate
 counts, so a run on the reference platform reproduces the archived numbers
 exactly.
 
+## What is new in v2.2
+
+- Two new analysis jobs: `agreement` (seven-category A–B κ and Krippendorff's α; binary-level agreement for the analyzed signals) and `regression` (sprint ΔR² of Stress and Relax; joint issue-level fractional-logit model).
+- Four new result families (31 in total) and supplement Tables S3–S5 in `results/paper/`.
+- Arm display labels in tables and figures: Archived (full), Archived (matched), Independent (matched) (previously DEVA full, DEVA matched, Independent matched). Data identifiers are unchanged.
+
 ## Requirements
 
 - CPython 3.9 (reference: CPython 3.9.6, macOS 26 arm64).
@@ -43,9 +49,9 @@ From this folder:
 | Step | What happens | Output |
 | --- | --- | --- |
 | 1 | Build each module's fixed input from `../data/*.csv` | `../work/inputs/` |
-| 2 | Run the 14 analysis jobs in parallel (`--jobs`, default 6) | `../work/modules/`, logs in `../work/logs/` |
-| 3 | Assemble the 27 aggregate result families and the E5 sprint-dependence summary | `../results/*.json`, `../results/diagnostics/` |
-| 4 | Format Tables 5–7, companion tables, Figure 2–4 data | `../results/paper/` |
+| 2 | Run the 16 analysis jobs in parallel (`--jobs`, default 6) | `../work/modules/`, logs in `../work/logs/` |
+| 3 | Assemble the 31 aggregate result families and the E5 sprint-dependence summary | `../results/*.json`, `../results/diagnostics/`, `../results/extra/` |
+| 4 | Format Tables 5–7, companion tables, supplement Tables S3–S5, Figure 2–4 data | `../results/paper/` |
 
 Runtime on the reference machine (10-core Apple silicon, `--jobs 8`): about
 **12–15 minutes** (three clean runs: 716–912 s wall clock). The ten-project extension E2 (154 screens × 5,000
@@ -55,7 +61,7 @@ paired bootstrap refits, 738 s) sets the wall-clock time; E4 takes about
 Useful options:
 
 ```bash
-.venv/bin/python reproduce_all.py --smoke          # about 15 s, reduced replicates, not for scientific use
+.venv/bin/python reproduce_all.py --smoke          # about 15 s, reduced replicates, skips agreement/regression jobs; not for scientific use
 .venv/bin/python reproduce_all.py --figures        # also render Figures 2-4 as PDF (pdfLaTeX/TikZ)
 .venv/bin/python reproduce_all.py --assemble-only  # rebuild results/ from finished jobs in ../work/
 ```
@@ -65,6 +71,17 @@ contain an earlier run of the same data. An existing job output is reused, so
 delete `../work/` to rerun everything.
 
 ## Checking a run
+
+`verify_results.py` checks every result family and paper table against the
+SHA-256 hashes of the reference run (`expected_results_sha256.json`):
+
+```bash
+.venv/bin/python verify_results.py
+```
+
+On the reference platform all 40 files (31 result families and 9 paper tables) match byte for byte. Elsewhere, use
+`compare_results.py` with a reference results folder to see whether any
+difference stays within numerical tolerance.
 
 `compare_results.py` compares two folders of result families row by row:
 
@@ -86,6 +103,8 @@ hash fields are listed separately (see below).
 | E4 | `run_e4` | Cleaning-policy sensitivity | `construction_*.json` |
 | E5 (+ ×3 label arms) | `run_e5_tables` | RQ3 iteration intervals, detectability and sprint-dependence summary; Figure 4 | `matched_comparison.json` (`E5_v2`), `e5_detectability_*.json` |
 | E6 (+ ×3 label arms) | `run_e6`, `run_e6_e3b` | Two-part RQ3 diagnostic | `matched_comparison.json` (`E6_corrected`) |
+| Agreement | `agreement` | Seven-category A–B agreement (κ, Krippendorff's α) and binary-level agreement; Supplement S3 | `measurement_seven_class_agreement.json`, `measurement_binary_agreement.json` |
+| Regression | `regression` | Sprint ΔR² of emotion signals and joint issue-level fractional-logit model; Supplements S4–S5 | `sprint_incremental_r2.json`, `issue_joint_model.json` |
 
 The three label arms are `DEVA_full` (all 10,642 archived labels),
 `DEVA_matched` (archived labels on the 10,450 comments with an independent
@@ -111,11 +130,14 @@ because the bootstrap indexes rows by position.
 
 - `reproduce_all.py` – the one command.
 - `compare_results.py` – row-by-row comparison of two result folders.
-- `make_paper_outputs.py` – Tables 5–7, companion tables, Figure 2–4 data and PDFs.
+- `verify_results.py`, `expected_results_sha256.json` – hash check against the reference run.
+- `make_paper_outputs.py` – Tables 5–7, companion tables, supplement Tables S3–S5, Figure 2–4 data and PDFs.
 - `figures/` – Figure 2–4 selection manifest and TikZ renderer.
 - `src/emoiter_reproduce/` – analysis modules (`e1.py` … `e6.py`), their
-  runners (`run_*.py`), the table adapter (`from_tables.py`) and the result
-  assembler (`assemble.py`).
+  runners (`run_*.py`), the agreement and regression analyses (`agreement.py`,
+  `regression.py`), the table adapter (`from_tables.py`), the result
+  assembler (`assemble.py`) and the supplement-table formatter
+  (`supplement_tables.py`).
 - `requirements.txt`, `requirements-macos-arm64-cp39.lock` – dependencies.
 
 Code: MIT (`../LICENSE-CODE`). Data and results: see `../LICENSE-DATA`.

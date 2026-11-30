@@ -5,8 +5,9 @@
 
 Steps
 1. Build each module's fixed input from ../data/*.csv (emoiter_reproduce.from_tables).
-2. Run the 14 analysis jobs (E2, E3, E4, E5, E6 and E1/E5/E6 for the three E3-B
-   label arms) as separate processes with fixed seeds and replicate counts.
+2. Run the 16 analysis jobs (E2, E3, E4, E5, E6, E1/E5/E6 for the three E3-B
+   label arms, human-reference agreement, and the multivariable models) as
+   separate processes with fixed seeds and replicate counts.
 3. Assemble the aggregate result families in ../results/ (emoiter_reproduce.assemble).
 4. Format the paper's Tables 5-7, companion tables and Figure 2-4 data in
    ../results/paper/ (make_paper_outputs.py; --figures also renders the PDFs).
@@ -40,7 +41,7 @@ SMOKE = {"e1": ["--bootstrap-reps", "100"], "e2": ["--bootstrap-reps", "100"], "
          "e6": ["--bootstrap-reps", "20"]}
 
 
-def jobs(inputs: Path, modules: Path) -> list[dict]:
+def jobs(inputs: Path, modules: Path, data: Path, smoke: bool = False) -> list[dict]:
     """Longest jobs first so a small worker pool finishes early."""
     plan = [("e2", "run_e2", inputs / "e2", modules / "e2"),
             ("e4", "run_e4", inputs / "e4", modules / "e4"),
@@ -51,6 +52,11 @@ def jobs(inputs: Path, modules: Path) -> list[dict]:
         plan += [("e1", "run_e1", inputs / "e3b" / arm / "e1_input.csv", modules / "e3b" / arm / "e1"),
                  ("e5", "run_e5_tables", inputs / "e3b" / arm / "e5_input", modules / "e3b" / arm / "e5"),
                  ("e6", "run_e6_e3b", inputs / "e3b" / arm / "e6_input", modules / "e3b" / arm / "e6")]
+    if not smoke:
+        # Human-reference agreement and multivariable models read data/ directly
+        # (no resampling option; they are skipped in --smoke runs).
+        plan = [("regression", "regression", data, modules / "regression")] + plan
+        plan.append(("agreement", "agreement", data, modules / "agreement"))
     return [{"analysis": a, "module": "emoiter_reproduce." + m, "input": i, "output": o} for a, m, i, o in plan]
 
 
@@ -92,7 +98,7 @@ def main() -> None:
             print("[ok] module inputs built from", args.data, flush=True)
         logs.mkdir(parents=True, exist_ok=True)
         with ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
-            outcomes = list(pool.map(lambda job: run_job(job, args.smoke, modules, logs), jobs(inputs, modules)))
+            outcomes = list(pool.map(lambda job: run_job(job, args.smoke, modules, logs), jobs(inputs, modules, args.data, args.smoke)))
         failed = [o for o in outcomes if o["status"] == "failed"]
         if failed:
             raise SystemExit("analysis jobs failed: " + ", ".join(o["job"] for o in failed) + f" (see {logs})")

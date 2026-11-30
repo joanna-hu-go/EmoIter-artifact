@@ -30,6 +30,12 @@ See `code/README.md`. The scripts recompute the manuscript tables and Figures 2�
 Source: TAWOS v1.1 (V. Tawosi, A. Al-Subaihin, R. Moussa, F. Sarro, MSR 2022), DOI 10.5522/04/21308124, Apache License 2.0, https://github.com/SOLAR-group/TAWOS.
 TAWOS is provided for research purposes. Please follow its terms of use: use this package for research only, and do not attempt to re-identify individual contributors.
 
+## Versions
+
+- **v2.2**: adds the human-reference agreement analysis (seven-category κ and Krippendorff's α; binary-level agreement) and the multivariable models (sprint ΔR²; joint issue model) to `reproduce_all.py`, giving 31 result families. Arm display labels are renamed Archived (full), Archived (matched), and Independent (matched).
+- **v2.1**: adds `methods/` with the independent-labeler prompt, schema and parameters.
+- **v2.0**: full reproduction package (data, code, licenses).
+
 ## Licenses
 
 - Data files in `data/` that we created (labels, human annotations, derived tables): CC BY 4.0. Values derived from TAWOS remain subject to the TAWOS Apache-2.0 notice above.

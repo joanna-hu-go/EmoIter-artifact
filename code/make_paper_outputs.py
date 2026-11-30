@@ -5,6 +5,8 @@
 Writes ``results/paper/``:
 * table5_measurement.tex, table6_measurement_classes.tex, table7_rq1_screens.tex
   and the companion rq1_versions / rq2_partial / rq3_working tables (cells only);
+* table_s3_binary_agreement.tex, table_s4_joint_issue_model.tex, table_s5_sprint_delta_r2.tex
+  (supplement tables; written when the agreement and regression jobs have run);
 * figure_data/V1.csv, V2.csv, V4.csv - the rows and arms plotted in Figures 2, 3, 4;
 * with --figures (needs pdfLaTeX + TikZ): figures/*.tex and *.pdf for Figures 2-4.
 
@@ -73,11 +75,11 @@ def tables(results: Path) -> dict[str, str]:
         for r in family:
             rows.append([k["structural_factor"], k["emotion_metric"], str(r["screen_key"]["threshold"]),
                          *[number(r[a]["q_value"]) for a in ARMS]])
-    out["table7_rq1_screens.tex"] = tabular("llrlll", ["Factor", "Metric", "$t$", "DEVA full", "DEVA matched", "Independent matched"], rows)
+    out["table7_rq1_screens.tex"] = tabular("llrlll", ["Factor", "Metric", "$t$", "Archived (full)", "Archived (matched)", "Independent (matched)"], rows)
     rows = [[r["screen_key"]["emotion_metric"], r["screen_key"]["later_level"] + " minus " + r["screen_key"]["earlier_level"],
              *[interval(r[a], "difference_later_minus_earlier", "ci95_low", "ci95_high") for a in ARMS[1:]]]
             for r in select("rq1_contrasts", model="linear_adjusted", structural_factor="Version count", threshold=1)]
-    out["rq1_versions.tex"] = tabular("llll", ["Metric", "Contrast", "DEVA matched", "Independent matched"], rows)
+    out["rq1_versions.tex"] = tabular("llll", ["Metric", "Contrast", "Archived (matched)", "Independent (matched)"], rows)
     rows = [[r["screen_key"]["change_feature"], r["screen_key"]["emotion_metric"],
              *[interval(r[a], "rho_partial_comment_count", "partial_ci95_low", "partial_ci95_high") for a in ARMS[1:]],
              *[number(r[a]["partial_q_value"]) for a in ARMS[1:]]] for r in select("rq2_associations", threshold=1)]
@@ -89,7 +91,7 @@ def tables(results: Path) -> dict[str, str]:
             ci, = select("interval_sensitivity", aggregation="comment_only_active_membership", family=family,
                          emotion_metric=emotion, method="moving_block_4")
             rows.append([family.title(), emotion, *[interval(dict(point[a], **ci[a]), "rho", "ci95_low", "ci95_high") for a in ARMS]])
-    out["rq3_working.tex"] = tabular("lllll", ["Outcome family", "Metric", "DEVA full", "DEVA matched", "Independent matched"], rows)
+    out["rq3_working.tex"] = tabular("lllll", ["Outcome family", "Metric", "Archived (full)", "Archived (matched)", "Independent (matched)"], rows)
     return out
 
 
@@ -128,6 +130,15 @@ def main() -> None:
     paper.mkdir(parents=True, exist_ok=True)
     for name, text in tables(args.results).items():
         (paper / name).write_text(text, encoding="utf-8")
+    extra = args.results / "extra"
+    if (extra / "binary_agreement_results.json").is_file() and (extra / "regression_results.json").is_file():
+        sys.path.insert(0, str(HERE / "src"))
+        from emoiter_reproduce import supplement_tables as st
+        agreement = json.loads((extra / "binary_agreement_results.json").read_text())["results"]
+        regression = json.loads((extra / "regression_results.json").read_text())
+        (paper / "table_s3_binary_agreement.tex").write_text(st.binary_agreement_table(agreement), encoding="utf-8")
+        (paper / "table_s4_joint_issue_model.tex").write_text(st.issue_table(regression), encoding="utf-8")
+        (paper / "table_s5_sprint_delta_r2.tex").write_text(st.sprint_table(regression), encoding="utf-8")
     selectors = json.loads((HERE / "figures" / "figure_selectors.json").read_text())
     figure_data(args.results, selectors, paper / "figure_data")
     if args.figures:

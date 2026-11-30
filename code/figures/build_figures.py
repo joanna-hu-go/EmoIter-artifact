@@ -17,9 +17,9 @@ MANIFEST = json.loads((ROOT / 'figure_selectors.json').read_text())
 LEDGER = json.loads((ROOT / 'results/matched_comparison.json').read_text())
 
 ARM_STYLE = {
-    'DEVA_full': ('circle', 'DEVA full'),
-    'DEVA_matched': ('circle', 'DEVA matched'),
-    'independent_matched': ('square', 'Independent matched'),
+    'DEVA_full': ('circle', 'Archived (full)'),
+    'DEVA_matched': ('circle', 'Archived (matched)'),
+    'independent_matched': ('square', 'Independent (matched)'),
 }
 
 

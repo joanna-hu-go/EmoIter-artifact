@@ -196,6 +196,20 @@ def build(data: Path, inputs: Path, modules: Path, results: Path) -> dict:
     e5 = read(modules / "e5" / "result.json")
     for name in ("detectability_detail", "detectability_summary"):
         write("e5_" + name, [project(r) for r in e5[name]])
+    extra = Path(modules)
+    if (extra / "agreement").is_dir() and (extra / "regression").is_dir():
+        agreement = read(extra / "agreement" / "binary_agreement_results.json")
+        regression = read(extra / "regression" / "regression_results.json")
+        write("measurement_seven_class_agreement", [dict(pair="A_vs_B", **agreement["multiclass_reference"]["A_vs_B_seven_category"])])
+        write("measurement_binary_agreement", agreement["results"])
+        write("sprint_incremental_r2", [dict(arm=arm, model=model, **row) for arm, models in regression["sprint"].items()
+                                        for model, row in models.items()])
+        write("issue_joint_model", [dict(arm=arm, metric=metric, n=values["n"], **values[metric]) for arm, values in regression["issue"].items()
+                                    for metric in ("negative", "stress")])
+        raw = Path(results) / "extra"
+        raw.mkdir(exist_ok=True)
+        for name, payload in (("binary_agreement_results.json", agreement), ("regression_results.json", regression)):
+            (raw / name).write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     diagnostics = Path(results) / "diagnostics"
     diagnostics.mkdir(exist_ok=True)
     (diagnostics / "e5_sprint_dependence.json").write_text(
